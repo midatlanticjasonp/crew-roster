@@ -50,7 +50,7 @@ export async function exportExcel(ExcelJS, week, meta, crewById, { stamp } = {})
     for (const g of groups) {
       for (const [ri, row] of g.rows.entries()) {
         const pc = ws.getCell(r, 2);
-        pc.value = g.rows.length < 2 ? g.position : /\d$/.test(g.position) ? `${g.position} (${ri + 1})` : `${g.position} ${ri + 1}`;
+        pc.value = g.position;
         pc.font = { bold: true, size: 10 }; pc.alignment = { vertical: "middle", horizontal: "left" };
         row.forEach((ents, di) => {
           const c = ws.getCell(r, 3 + di);

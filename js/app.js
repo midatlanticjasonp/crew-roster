@@ -241,8 +241,8 @@ function bindRoster() {
 // Empty rows at the bottom of each vessel table on the LOOK-AHEAD print, for handwritten additions.
 const blankRowCount = () => { const n = settings().lookaheadBlankRows; return Number.isFinite(n) ? Math.max(0, Math.min(10, n)) : 3; };
 const vesselNoteLines = (vid) => (S.week.vesselNotes?.[vid] || "").split("\n").map((s) => s.trim()).filter(Boolean);
-// One label per printed line: MATE 1, MATE 2 … (ranks already ending in a number get brackets: ENGINEER 2 (1)).
-const posLabel = (pos, i, n) => (n < 2 ? pos : /\d$/.test(pos) ? `${pos} (${i + 1})` : `${pos} ${i + 1}`);
+// One label per printed line – the plain rank on every line (payroll asked for no numbering).
+const posLabel = (pos) => pos;
 function stampFor() {
   if (S.printStamp) return S.printStamp;
   const st = S.week.status;
